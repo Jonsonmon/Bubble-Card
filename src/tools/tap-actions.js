@@ -501,8 +501,10 @@ class ActionHandler {
     const isHoldWithinDeadZone = this.holdFired && totalDistance <= holdReleaseDeadZone;
 
     if (window.isScrolling || this.isDisconnected || (this.hasMoved && !isHoldWithinDeadZone)) {
-      this.interactionStarted = false;
-      stopHoldIndicator();
+      // The interaction is over, so its hold timer and move listeners must go
+      // with it. Left behind, they ignore the next tap and show the hold
+      // indicator with no finger on the screen.
+      this.handleCancel();
       return;
     }
     
